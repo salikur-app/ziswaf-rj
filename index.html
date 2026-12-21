@@ -6,7 +6,8 @@
   <title>ZISWAF Masjid Riyadhul Jannah - De Marrakesh</title>
   <link rel="icon" href="Logo_Masjid_RJ.jpeg">
   <script src="xlsx.full.min.js"></script>
-  <script src="https://jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
   <style>
     :root {
       --bg-base: #F6F8F6; --bg-ivory: #FAF8F3; --card-white: #FFFFFF;
@@ -411,10 +412,11 @@
           fetch(WORKER_URL + "?action=mustahik").then(r => r.json())
         ]);
 
-        if (resDash.status === "success") {
+         if (resDash.status === "success") {
           const d = resDash.data;
           appConfig = d.config;
           updateLabelTarifFitrah();
+          renderGrafikZiswaf(d); // <-- Sisipkan baris ini persis di sini
 
           if (d.zis_lainnya) {
             document.getElementById("zis-maal-total").innerText = rp(d.zis_lainnya.maal);
